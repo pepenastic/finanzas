@@ -1,0 +1,10 @@
+# Datos personales: nunca al repositorio público
+*.xlsx
+*.xls
+*.csv
+*.json
+notion/
+datos/
+privado/
+index-*.html
+.claude/
