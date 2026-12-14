@@ -35,7 +35,7 @@ La configuración se hace una sola vez y toma unos 10 minutos. Solo necesitas un
 2. Toca **⚙ Ajustes → Conexión con Google Sheets**.
 3. Pega la **URL** (la que termina en /exec) y escribe la **clave** del paso 1.4.
 4. Toca **Guardar y probar**. Debe decir **¡Conectado!** y el indicador de arriba, **Sincronizado**.
-5. **Solo la primera vez:** en **Ajustes → Tú** escribe tu nombre y tu salario (1.100) y toca **Guardar**. Esto queda en la hoja y los demás dispositivos lo reciben solos.
+5. **Solo la primera vez:** en **Ajustes → Tú** escribe tu nombre y tu salario y toca **Guardar**. Esto queda en la hoja y los demás dispositivos lo reciben solos.
 6. Repite los pasos 1 a 4 en el teléfono. Ahí ya no hace falta poner nombre ni salario.
 
 La URL y la clave se guardan **solo en ese dispositivo**, nunca dentro de la app ni en GitHub. Sin internet, lo que registres se guarda en el dispositivo y se envía solo al volver la conexión.
