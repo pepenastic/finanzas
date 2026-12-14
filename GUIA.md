@@ -1,61 +1,60 @@
 # Guía rápida · Finanzas personales
 
-Todo se hace desde la app. Ella guarda cada movimiento en un Excel de tu OneDrive (`Finanzas/Finanzas.xlsx`). Ese Excel es tu base de datos: ábrelo solo para mirar.
+Todo se hace desde la app: **https://pepenastic.github.io/finanzas/**
+La app guarda cada movimiento en una **hoja de Google Sheets** tuya. Esa hoja es tu base de datos: ábrela solo para mirar.
 
 | Archivo | Para qué sirve |
 |---|---|
-| `index.html` | La app. Va a GitHub Pages, que es público, por eso no lleva ningún dato tuyo: tus datos viven en tu OneDrive. |
+| `index.html` | La app. Está en GitHub Pages, que es público, por eso no lleva ningún dato tuyo. |
+| `Code.gs` | El pequeño programa que va dentro de tu hoja de Google y recibe los datos de la app. |
 
-Haces la configuración una sola vez (unos 20 minutos):
-1. Publicar la app en GitHub Pages: te da su dirección web.
-2. Registrar la app en Microsoft (Azure): te da un Id.
-3. Conectar en Ajustes.
+La configuración se hace una sola vez y toma unos 10 minutos. Solo necesitas una cuenta de Google (Gmail); no se paga nada.
 
 ---
 
-## 1. Publicar la app en GitHub Pages
-1. Crea una cuenta en <https://github.com> si no tienes.
-2. Crea un repositorio **público** llamado `finanzas` con **+ → New repository**.
-3. Toca **uploading an existing file** y sube `index.html`. El nombre debe ser exactamente ese.
-4. Ve a **Settings → Pages**. En **Source** elige *Deploy from a branch*; en **Branch**, **main** y **/ (root)**. Toca **Save**.
-5. En 1–2 minutos la app estará en `https://TU-USUARIO.github.io/finanzas/`. Anota esa dirección **con la barra `/` final**.
+## 1. Crear la hoja y pegarle el programa
+1. Entra a <https://sheets.new> con tu cuenta de Google. Se crea una hoja vacía. Ponle de nombre **Finanzas** (arriba a la izquierda).
+2. En el menú, ve a **Extensiones → Apps Script**. Se abre un editor con un archivo `Código.gs`.
+3. Borra todo lo que tenga y pega el contenido de `Code.gs`:
+   abre <https://github.com/pepenastic/finanzas/blob/main/Code.gs>, toca el botón **Copy raw file** (el icono de copiar, arriba a la derecha del código) y pégalo en el editor.
+4. En la línea `const API_KEY = 'CAMBIA-ESTA-CLAVE';` cambia `CAMBIA-ESTA-CLAVE` por una **clave tuya**: larga, sin espacios, por ejemplo `pan-Lago-73-azul-Tren`. Anótala: la vas a escribir en la app.
+5. Toca **💾 Guardar** (o Ctrl+S).
 
-## 2. Registrar la app en Microsoft (Azure)
-Este paso le da permiso a la app para escribir en tu OneDrive. Es gratis.
-
-1. Entra a <https://entra.microsoft.com> con la **misma cuenta Microsoft de tu OneDrive** (Outlook/Hotmail).
-2. Ve a **Aplicaciones → Registros de aplicaciones → + Nuevo registro**.
-   - **Nombre:** `Finanzas` (es lo que verás al iniciar sesión).
-   - **Tipos de cuenta compatibles:** **Solo cuentas personales de Microsoft**.
-   - **URI de redirección:** elige **Aplicación de una sola página (SPA)** y pega tu dirección de GitHub, por ejemplo `https://TU-USUARIO.github.io/finanzas/`.
-   - Toca **Registrar**.
-3. En la página que aparece, copia el **Id. de aplicación (cliente)**. Tiene este formato: `1a2b3c4d-....-....-....-............`.
-4. Opcional: en **Permisos de API → + Agregar un permiso → Microsoft Graph → Permisos delegados**, marca **Files.ReadWrite** y agrégalo. Si no lo haces, Microsoft te lo pedirá igual la primera vez que entres.
-
-> **Si Microsoft no te deja registrar la app** (por ejemplo, porque pide crear un directorio o una suscripción de Azure): crea la cuenta gratuita de Azure con tu misma cuenta Microsoft (<https://azure.microsoft.com/free>) y repite el paso 2. Registrar apps no tiene costo.
+## 2. Publicarlo como aplicación web
+1. Arriba a la derecha toca **Implementar → Nueva implementación**.
+2. En el engranaje ⚙ junto a "Seleccionar tipo" elige **Aplicación web**.
+3. Configura:
+   - **Ejecutar como:** **Yo** (tu correo).
+   - **Quién tiene acceso:** **Cualquier persona**. Sin esto la app no puede conectarse. Nadie más puede leer ni escribir sin tu clave.
+4. Toca **Implementar** y luego **Autorizar acceso**. Elige tu cuenta.
+5. Google mostrará **"Google no ha verificado esta app"**. Es normal, porque la creaste tú: toca **Configuración avanzada → Ir a Finanzas (no seguro)** y luego **Permitir**.
+6. Copia la **URL de la aplicación web**. Termina en **/exec**.
 
 ## 3. Conectar la app
-1. Abre la app desde la dirección de GitHub. No la abras como archivo, porque así Microsoft no puede devolverte a la app.
-2. Toca **⚙ Ajustes → Excel en OneDrive**.
-3. Pega el **Id. de la aplicación**. El archivo puede quedarse como `Finanzas/Finanzas.xlsx`.
-4. Toca **Conectar con Microsoft**, inicia sesión y acepta los permisos. Microsoft avisará que la app no está verificada: es normal, porque la creaste tú.
-5. Vuelves a la app y el indicador de arriba dice **Guardado en Excel**. Si el Excel no existía, la app lo crea.
-6. **Solo la primera vez:** en **Ajustes → Tú**, escribe tu nombre y tu salario (1.100) y toca **Guardar**. Esto queda en el Excel y los demás dispositivos lo reciben solos.
-7. Repite los pasos 1 a 4 en el teléfono. Ahí ya no hace falta poner nombre ni salario.
+1. Abre la app: <https://pepenastic.github.io/finanzas/>.
+2. Toca **⚙ Ajustes → Conexión con Google Sheets**.
+3. Pega la **URL** (la que termina en /exec) y escribe la **clave** del paso 1.4.
+4. Toca **Guardar y probar**. Debe decir **¡Conectado!** y el indicador de arriba, **Sincronizado**.
+5. **Solo la primera vez:** en **Ajustes → Tú** escribe tu nombre y tu salario (1.100) y toca **Guardar**. Esto queda en la hoja y los demás dispositivos lo reciben solos.
+6. Repite los pasos 1 a 4 en el teléfono. Ahí ya no hace falta poner nombre ni salario.
 
-**Sobre la sesión:** Microsoft pide volver a entrar cada 24 horas en las apps web. Cuando abres la app y la sesión venció, la app pasa sola por la página de Microsoft y regresa. Si en ese navegador ya habías entrado, no tienes que escribir nada. Mientras tanto, lo que registres se guarda en el dispositivo y sube después.
+La URL y la clave se guardan **solo en ese dispositivo**, nunca dentro de la app ni en GitHub. Sin internet, lo que registres se guarda en el dispositivo y se envía solo al volver la conexión.
 
 ### Si el indicador muestra un problema (tócalo para ver el detalle)
 | Mensaje | Qué hacer |
 |---|---|
-| Toca para entrar | La sesión venció. Toca **Entrar con Microsoft**. |
-| Excel abierto | El Excel está abierto en modo edición. Ciérralo y la app guarda sola. |
-| Sin conexión | No hay internet. Los cambios quedan en el dispositivo y suben al volver la conexión. |
-| «La dirección de retorno no coincide» | En Azure → **Autenticación**, la dirección SPA debe ser exactamente la que muestra Ajustes, con la `/` final. |
-| «No acepta cuentas personales» | En Azure → **Autenticación**, cambia los tipos de cuenta para que incluyan cuentas personales de Microsoft. |
+| Clave incorrecta | La clave de Ajustes no es igual a la de `API_KEY` en Code.gs. Revisa mayúsculas y espacios. |
+| Cambia la clave | En Code.gs sigue `CAMBIA-ESTA-CLAVE`. Cámbiala, guarda y crea una versión nueva (ver abajo). |
+| Pide iniciar sesión | La aplicación web no está en "Cualquier persona". Ve a **Implementar → Gestionar implementaciones → ✎** y cámbialo. |
+| Error de conexión | Revisa que la URL termine en **/exec** y que haya internet. |
+| Actualiza Code.gs | La app es más nueva que el programa de la hoja. Pega el Code.gs nuevo y crea una versión nueva. |
+| Reintentando | Otro dispositivo estaba guardando al mismo tiempo. Se resuelve solo. |
 
-## 4. El Excel (solo para mirar)
-Está en tu OneDrive, en la carpeta **Finanzas**. Tiene estas pestañas:
+### Cuando cambies Code.gs (por ejemplo, la clave o una versión nueva)
+Guardar no basta: ve a **Implementar → Gestionar implementaciones → ✎ Editar → Versión: Nueva versión → Implementar**. La URL sigue siendo la misma.
+
+## 4. La hoja (solo para mirar)
+Tiene estas pestañas, que la app mantiene al día:
 
 | Pestaña | Qué muestra |
 |---|---|
@@ -63,22 +62,18 @@ Está en tu OneDrive, en la carpeta **Finanzas**. Tiene estas pestañas:
 | **Presupuesto del mes** | Mes actual: presupuesto, pagado y restante de cada subcategoría. |
 | **Por categoría** | Cuánto gastaste en cada categoría, mes por mes (últimos 24 meses). |
 | **Movimientos** | Todos los movimientos, del más nuevo al más viejo, con filtros. |
-| `_app` (oculta) | Los ajustes de la app. No la toques. |
+| `_app` (oculta) | Los ajustes de la app (categorías, presupuestos, salario). No la toques. |
 
-- La app reescribe el archivo cada vez que registras algo: **no lo edites a mano**, porque tus cambios se pierden en el siguiente guardado.
-- Lo más cómodo es mirarlo en **OneDrive web** o en la app de **Excel del teléfono**, en modo lectura. Si lo dejas abierto para editar en el Excel de la PC, la app espera hasta que lo cierres.
+- **No la edites a mano:** la app la reescribe y tus cambios se pueden perder. Si borras una fila de Movimientos, la app la borra también en los dispositivos.
+- Para tener una copia en Excel: en Google Sheets, **Archivo → Descargar → Microsoft Excel (.xlsx)**. La app también exporta a Excel desde **Ajustes → Datos**.
 
 ## 5. Agregar la app a la pantalla de inicio
 - **Android (Chrome):** abre la dirección, toca **⋮** y luego **Agregar a pantalla de inicio** (o **Instalar app**).
 - **iPhone (Safari):** abre la dirección, toca **Compartir ⬆** y luego **Agregar a pantalla de inicio**.
 - **Laptop (Edge o Chrome):** abre la dirección y, en la barra de direcciones, toca el icono **Instalar**.
 
-## 6. Cómo actualizar la app
-1. Entra a `https://github.com/TU-USUARIO/finanzas/upload/main`.
-2. Arrastra el `index.html` nuevo y toca **Commit changes**.
-3. Espera 1–2 minutos. Al final de **Ajustes** revisa el **número de versión**.
-4. Si el iPhone sigue mostrando la versión vieja, cierra la app desde el selector de apps y ábrela de nuevo. Tus datos no corren riesgo: están en el Excel.
-
+## 6. Actualizaciones
+Los cambios de la app se publican en GitHub y llegan solos en 1–2 minutos. Al final de **Ajustes** ves el **número de versión**. Si el iPhone sigue mostrando la versión vieja, cierra la app desde el selector de apps y ábrela de nuevo. Tus datos no corren riesgo: están en la hoja.
 ---
 
 ## Cómo registrar cada situación
